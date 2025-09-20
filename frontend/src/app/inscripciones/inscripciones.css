@@ -1,0 +1,28 @@
+
+.btn-gradient {
+  background: linear-gradient(90deg, #4a90e2, #007bff);
+  color: white;
+  border: none;
+  font-weight: 500;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-gradient:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.header h1 {
+  font-weight: 700;
+  color: #007bff;
+}
+
+.table tbody button {
+  min-width: 70px;
+  margin: 2px 0;
+}
+
+
+.table tbody td {
+  vertical-align: middle;
+}

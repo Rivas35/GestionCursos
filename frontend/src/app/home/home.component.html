@@ -1,0 +1,51 @@
+<div class="home-container">
+
+  <header class="home-header">
+    <h1>Sistema de Gestión de Cursos</h1>
+    <p class="subtitulo">Resumen de Cursos, Estudiantes e Inscripciones</p>
+  </header>
+
+  <main class="home-main">
+
+    <!-- Cursos -->
+    <section class="card resumen-card cursos-card">
+      <h2>Cursos</h2>
+      <p><strong>Total de Cursos:</strong> {{ cursos.length }}</p>
+      <ul>
+        <li *ngFor="let curso of cursos">
+          {{ curso.nombres.replace(' - a','') }} ({{ curso.descripcion.replace(' - a','') }})
+          - {{ curso.fecha_inicio | date:'dd/MM/yyyy' }} a {{ curso.fecha_fin | date:'dd/MM/yyyy' }}
+        </li>
+      </ul>
+    </section>
+
+    <!-- Estudiantes -->
+    <section class="card resumen-card estudiantes-card">
+      <h2>Estudiantes</h2>
+      <p><strong>Total de Estudiantes:</strong> {{ estudiantes.length }}</p>
+      <ul>
+        <li *ngFor="let estudiante of estudiantes">
+          {{ estudiante.nombre }} {{ estudiante.apellidos }} - {{ estudiante.email }}
+        </li>
+      </ul>
+    </section>
+
+    <!-- Inscripciones -->
+    <section class="card resumen-card inscripciones-card">
+      <h2>Inscripciones</h2>
+      <p><strong>Total de Inscripciones:</strong> {{ inscripciones.length }}</p>
+      <ul>
+        <li *ngFor="let inscripcion of inscripciones">
+          {{ inscripcion.estudiante.nombre }} {{ inscripcion.estudiante.apellidos }} →
+          {{ inscripcion.curso.nombres.replace(' - a','') }} ({{ inscripcion.curso.descripcion.replace(' - a','') }})
+        </li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="home-footer">
+    &copy; 2025 Sistema de Gestión de Cursos. Todos los derechos reservados.
+  </footer>
+
+</div>

@@ -1,0 +1,68 @@
+<div class="container mt-4">
+  <h2 class="mb-4">{{ tituloFormulario }}</h2>
+
+  <form [formGroup]="cursoForm" (ngSubmit)="guardarCurso()">
+
+    <!-- Nombre -->
+    <div class="mb-3">
+      <label for="nombres" class="form-label">Nombre</label>
+      <input
+        id="nombres"
+        type="text"
+        class="form-control"
+        formControlName="nombres"
+        [ngClass]="{'is-invalid': cursoForm.get('nombres')?.invalid && cursoForm.get('nombres')?.touched}">
+      <div class="invalid-feedback">
+        El nombre es requerido y debe tener al menos 3 caracteres.
+      </div>
+    </div>
+
+    <!-- Descripción -->
+    <div class="mb-3">
+      <label for="descripcion" class="form-label">Descripción</label>
+      <textarea
+        id="descripcion"
+        class="form-control"
+        formControlName="descripcion"
+        [ngClass]="{'is-invalid': cursoForm.get('descripcion')?.invalid && cursoForm.get('descripcion')?.touched}">
+      </textarea>
+      <div class="invalid-feedback">
+        La descripción es requerida.
+      </div>
+    </div>
+
+    <!-- Fecha Inicio -->
+    <div class="mb-3">
+      <label for="fechaInicio" class="form-label">Fecha de Inicio</label>
+      <input
+        id="fechaInicio"
+        type="date"
+        class="form-control"
+        formControlName="fechaInicio"
+        [ngClass]="{'is-invalid': cursoForm.get('fechaInicio')?.invalid && cursoForm.get('fechaInicio')?.touched}">
+      <div class="invalid-feedback">
+        La fecha de inicio es requerida.
+      </div>
+    </div>
+
+    <!-- Fecha Fin -->
+    <div class="mb-3">
+      <label for="fechaFin" class="form-label">Fecha de Fin</label>
+      <input
+        id="fechaFin"
+        type="date"
+        class="form-control"
+        formControlName="fechaFin"
+        [ngClass]="{'is-invalid': cursoForm.get('fechaFin')?.invalid && cursoForm.get('fechaFin')?.touched}">
+      <div class="invalid-feedback">
+        La fecha de fin es requerida.
+      </div>
+    </div>
+
+    <!-- Botones -->
+    <div class="d-flex gap-2">
+      <button type="submit" class="btn btn-success">Guardar</button>
+      <button type="button" class="btn btn-secondary" (click)="cancelar()">Cancelar</button>
+    </div>
+  </form>
+</div>

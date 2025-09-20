@@ -1,0 +1,61 @@
+<div class="container-md">
+  <div class="row mb-3 d-flex align-items-center justify-content-between">
+
+    <!-- Botón Nueva Inscripción Mejorado -->
+    <div>
+      <button type="button" class="btn btn-primary btn-lg d-flex align-items-center gap-2 shadow rounded-pill"
+        routerLink="/nueva-inscripcion" style="background: linear-gradient(135deg, #1e3c72, #2a5298); border: none;">
+        <span class="fs-5">➕</span>
+        <span>Nueva Inscripción</span>
+      </button>
+    </div>
+
+
+    <div class="header mt-2">
+      <h1>Lista de Inscripciones</h1>
+    </div>
+  </div>
+
+  <!-- Tabla de Inscripciones -->
+  <div class="row">
+    <table class="table table-responsive table-bordered table-striped">
+      <thead class="table-dark">
+        <tr>
+          <th>#</th>
+          <th>Estudiante</th>
+          <th>Email</th>
+          <th>Curso</th>
+          <th>Descripción</th>
+          <th>Fecha Inicio</th>
+          <th>Fecha Fin</th>
+          <th>Opciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let inscripcion of listaInscripciones; let i = index">
+          <td>{{ i + 1 }}</td>
+
+
+          <td>{{ inscripcion.estudiante.nombre }} {{ inscripcion.estudiante.apellidos }}</td>
+          <td>{{ inscripcion.estudiante.email }}</td>
+
+
+          <td>{{ inscripcion.curso.nombres }}</td>
+          <td>{{ inscripcion.curso.descripcion }}</td>
+          <td>{{ inscripcion.curso.fechaInicio | date:'dd/MM/yyyy' }}</td>
+          <td>{{ inscripcion.curso.fechaFin | date:'dd/MM/yyyy' }}</td>
+
+
+          <td>
+            <button class="btn btn-outline-success" [routerLink]="['/editar-inscripcion', inscripcion.id]">
+              Editar
+            </button>
+            <button class="btn btn-outline-danger" (click)="eliminarInscripcion(inscripcion.id)">
+              Eliminar
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

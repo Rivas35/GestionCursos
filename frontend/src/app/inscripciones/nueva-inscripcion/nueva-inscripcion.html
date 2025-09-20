@@ -1,0 +1,43 @@
+<div class="container">
+  <h1>{{tituloFormulario}}</h1>
+  <form [formGroup]="inscripcionForm" (ngSubmit)="guardarInscripcion()" novalidate>
+
+    <!-- Selección de Estudiante -->
+    <div class="form-group mb-3">
+      <label for="estudianteId">Estudiante</label>
+      <select formControlName="estudianteId" class="form-control" id="estudianteId">
+        <option value="" disabled>Seleccione un estudiante</option>
+        <option *ngFor="let estudiante of listaEstudiantes" [value]="estudiante.id">
+          {{estudiante.nombre}} {{estudiante.apellidos}}
+        </option>
+      </select>
+      <div class="invalid-feedback d-block"
+        *ngIf="inscripcionForm.get('estudianteId')?.touched && inscripcionForm.get('estudianteId')?.invalid">
+        Debe seleccionar un estudiante.
+      </div>
+    </div>
+
+    <!-- Selección de Curso -->
+    <div class="form-group mb-3">
+      <label for="cursoId">Curso</label>
+      <select formControlName="cursoId" class="form-control" id="cursoId">
+        <option value="" disabled>Seleccione un curso</option>
+        <option *ngFor="let curso of listaCursos" [value]="curso.id">
+          {{curso.nombres}} ({{curso.descripcion}})
+        </option>
+      </select>
+      <div class="invalid-feedback d-block"
+        *ngIf="inscripcionForm.get('cursoId')?.touched && inscripcionForm.get('cursoId')?.invalid">
+        Debe seleccionar un curso.
+      </div>
+    </div>
+
+    <!-- Botones -->
+    <button type="submit" class="btn btn-primary me-2" [disabled]="!inscripcionForm.valid">
+      Guardar
+    </button>
+    <button type="button" class="btn btn-secondary" (click)="cancelar()">
+      Cancelar
+    </button>
+  </form>
+</div>

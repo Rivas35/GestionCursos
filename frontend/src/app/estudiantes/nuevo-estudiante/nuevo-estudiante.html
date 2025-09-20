@@ -1,0 +1,69 @@
+<div class="container mt-4">
+  <h2 class="mb-4">{{ tituloFormulario }}</h2>
+
+  <form [formGroup]="estudianteForm" (ngSubmit)="guardarEstudiante()">
+
+    <!-- Nombre -->
+    <div class="mb-3">
+      <label for="nombre" class="form-label">Nombre</label>
+      <input
+        id="nombre"
+        type="text"
+        class="form-control"
+        formControlName="nombre"
+        [ngClass]="{'is-invalid': estudianteForm.get('nombre')?.invalid && estudianteForm.get('nombre')?.touched}">
+      <div class="invalid-feedback">
+        El nombre es requerido y debe tener al menos 3 caracteres.
+      </div>
+    </div>
+
+    <!-- Apellido -->
+    <div class="mb-3">
+      <label for="apellido" class="form-label">Apellido</label>
+      <input
+        id="apellidos"
+        type="text"
+        class="form-control"
+        formControlName="apellidos"
+        [ngClass]="{'is-invalid': estudianteForm.get('apellido')?.invalid && estudianteForm.get('apellido')?.touched}">
+      <div class="invalid-feedback">
+        El apellido es requerido y debe tener al menos 3 caracteres.
+      </div>
+    </div>
+
+    <!-- Email -->
+    <div class="mb-3">
+      <label for="email" class="form-label">Email</label>
+      <input
+        id="email"
+        type="email"
+        class="form-control"
+        formControlName="email"
+        [ngClass]="{'is-invalid': estudianteForm.get('email')?.invalid && estudianteForm.get('email')?.touched}">
+      <div class="invalid-feedback">
+        Ingrese un email válido.
+      </div>
+    </div>
+
+    <!-- Fecha de Nacimiento -->
+    <div class="mb-3">
+      <label for="fechaNacimiento" class="form-label">Fecha de Nacimiento</label>
+      <input
+        id="fechaNacimiento"
+        type="date"
+        class="form-control"
+        formControlName="fechaNacimiento"
+        [ngClass]="{'is-invalid': estudianteForm.get('fechaNacimiento')?.invalid && estudianteForm.get('fechaNacimiento')?.touched}">
+      <div class="invalid-feedback">
+        La fecha de nacimiento es requerida.
+      </div>
+    </div>
+
+    <!-- Botones -->
+    <div class="d-flex gap-2">
+      <button type="submit" class="btn btn-success">Guardar</button>
+      <button type="button" class="btn btn-secondary" (click)="cancelar()">Cancelar</button>
+    </div>
+  </form>
+</div>
+
